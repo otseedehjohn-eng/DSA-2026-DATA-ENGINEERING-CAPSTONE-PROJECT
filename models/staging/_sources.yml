@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: shop_staging
+    schema: staging
+    description: "Raw copies of the source OLTP shop tables loaded by src/main.py."
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: categories
+        description: "Raw product categories."
+        columns:
+          - name: category_id
+            tests: [not_null, unique]
+      - name: customers
+        description: "Raw customer accounts."
+        columns:
+          - name: customer_id
+            tests: [not_null, unique]
+      - name: addresses
+        description: "Raw customer billing and shipping addresses."
+        columns:
+          - name: address_id
+            tests: [not_null, unique]
+      - name: products
+        description: "Raw product catalogue."
+        columns:
+          - name: product_id
+            tests: [not_null, unique]
+      - name: orders
+        description: "Raw order headers."
+        columns:
+          - name: order_id
+            tests: [not_null, unique]
+      - name: order_items
+        description: "Raw order line items (largest source table)."
+        columns:
+          - name: order_item_id
+            tests: [not_null, unique]
+      - name: payments
+        description: "Raw payment attempts per order."
+        columns:
+          - name: payment_id
+            tests: [not_null, unique]

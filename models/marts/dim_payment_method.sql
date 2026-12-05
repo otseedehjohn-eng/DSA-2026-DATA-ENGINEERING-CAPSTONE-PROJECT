@@ -1,0 +1,14 @@
+with methods as (
+    select distinct payment_method
+    from {{ ref('stg_payments') }}
+    where payment_method is not null
+
+    union
+
+    select 'unknown'::text as payment_method
+)
+
+select
+    ('x' || substr(md5(payment_method), 1, 7))::bit(28)::int as payment_method_key,
+    payment_method
+from methods

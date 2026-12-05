@@ -1,0 +1,31 @@
+name: 'retail_dw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'retail_dw'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  retail_dw:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  retail_dw:
+    state_region:
+      +column_types:
+        state_code: text
+        state_name: text
+        region: text

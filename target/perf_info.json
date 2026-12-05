@@ -1,0 +1,61 @@
+{
+    "path_count": 152,
+    "parsed_path_count": 152,
+    "static_analysis_path_count": 12,
+    "static_analysis_parsed_path_count": 11,
+    "is_partial_parse_enabled": false,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.10113199999614153,
+    "load_macros_elapsed": 1.2523175999958767,
+    "parse_project_elapsed": 2.477242099994328,
+    "patch_sources_elapsed": 0.10811190000094939,
+    "process_manifest_elapsed": 0.18954009999288246,
+    "load_all_elapsed": 4.273618899998837,
+    "projects": [
+        {
+            "project_name": "retail_dw",
+            "elapsed": 2.473006699990947,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.5639502999983961,
+                    "parsed_path_count": 12
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.2331899999990128,
+                    "parsed_path_count": 2
+                },
+                {
+                    "parser": "seed",
+                    "elapsed": 0.2964980000106152,
+                    "parsed_path_count": 1
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 1.377193599997554,
+                    "parsed_path_count": 3
+                }
+            ],
+            "parsed_path_count": 18
+        },
+        {
+            "project_name": "dbt_postgres",
+            "elapsed": 0.001630100014153868,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.0023373000003630295,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00041980000969488174,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}
